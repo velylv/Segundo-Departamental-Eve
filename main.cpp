@@ -1,54 +1,62 @@
-#include "PROMEDIO.h"
-#include <stdio.h>
+#include <iostream>
+#include "ARREGLO.h"
+using namespace std;
 
-int main(){
+int main() {
+    Pila p;
+    int op, val;
 
-    Promedio p;
-    int opcion;
-    int leido = 0, calculado = 0;
+    do {
+        cout << "MENU PILA \n";
+        cout << "1. Push (agregar)\n";
+        cout << "2. Pop (quitar)\n";
+        cout << "3. Mostrar pila\n";
+        cout << "4. Vaciar pila\n";
+        cout << "5. Verificar si esta vacia\n";
+        cout << "6. Mostrar tamanio\n";
+        cout << "0. Salir\n";
+        cout << "Opcion: ";
+        cin >> op;
 
-    do{
-        printf("\n.: Menu de Promedio (Arreglo + Puntero) :.\n");
-        printf("1.- Leer datos\n");
-        printf("2.- Calcular\n");
-        printf("3.- Mostrar resultados\n");
-        printf("4.- Salir\n");
-        printf("Opcion: ");
-        scanf("%d", &opcion);
-
-        switch(opcion){
+        switch(op) {
             case 1:
-                p.leer();
-                leido = 1;
-                calculado = 0;
+                cout << "Valor: ";
+                cin >> val;
+                p.push(val);
                 break;
 
             case 2:
-                if(leido){
-                    p.calcular();
-                    calculado = 1;
-                } else {
-                    printf("Primero debes leer los datos\n");
-                }
+                p.pop();
                 break;
 
             case 3:
-                if(calculado){
-                    p.mostrar();
-                } else {
-                    printf("Primero debes calcular\n");
-                }
+                p.mostrar();
                 break;
 
             case 4:
-                printf("Saliendo...\n");
+                p.vaciar();
+                break;
+
+            case 5:
+                if (p.estaVacia())
+                    cout << "La pila esta vacia\n";
+                else
+                    cout << "La pila NO esta vacia\n";
+                break;
+
+            case 6:
+                cout << "Tamanio: " << p.tamano() << endl;
+                break;
+
+            case 0:
+                cout << "Saliendo...\n";
                 break;
 
             default:
-                printf("Opcion no valida\n");
+                cout << "Opcion invalida\n";
         }
 
-    }while(opcion != 4);
+    } while(op != 0);
 
     return 0;
 }
